@@ -1,0 +1,2 @@
+/* Printing on A4 paper. The app swaps this file for the other paper size. */
+@page { size: A4; margin: 0; }

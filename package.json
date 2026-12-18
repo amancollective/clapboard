@@ -1,0 +1,32 @@
+{
+  "name": "clapboard",
+  "version": "1.0.0",
+  "description": "Write your screenplay and plan every shot in one place. A free, private screenwriting app that runs in your browser.",
+  "type": "module",
+  "license": "AGPL-3.0-only",
+  "private": true,
+  "author": "Aman Dudeja (https://amandudeja.com)",
+  "homepage": "https://github.com/amancollective/clapboard",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/amancollective/clapboard.git"
+  },
+  "bugs": {
+    "url": "https://github.com/amancollective/clapboard/issues"
+  },
+  "keywords": [
+    "screenwriting",
+    "screenplay",
+    "fountain",
+    "storyboard",
+    "shot-list",
+    "filmmaking"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "test": "node --test"
+  }
+}

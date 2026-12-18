@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clapboard: write your script, plan your shots</title>
+  <meta name="description" content="Write your screenplay and plan every shot in one place. A free, private screenwriting app that runs in your browser.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#18181B">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="app.css">
+  <link rel="stylesheet" href="script.css">
+  <link rel="stylesheet" href="print-letter.css" media="print" id="paper-letter">
+  <link rel="stylesheet" href="print-a4.css" media="not all" id="paper-a4">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <img src="logo.svg" alt="Clapboard" class="logo" width="186" height="43">
+    <div class="project">
+      <label class="sr" for="project-pick">Project</label>
+      <select id="project-pick"></select>
+      <button type="button" class="btn small ghost" id="new-project">New</button>
+    </div>
+    <nav class="tabs" aria-label="Sections">
+      <button type="button" data-view="write" aria-current="page">Write</button>
+      <button type="button" data-view="board">Board</button>
+      <button type="button" data-view="export">Export</button>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="view write" id="view-write" aria-label="Write">
+      <aside class="scenes" aria-label="Scenes">
+        <h2>Scenes</h2>
+        <ol id="scene-list"></ol>
+      </aside>
+      <div class="editor-wrap">
+        <div class="toolbar" role="toolbar" aria-label="Insert">
+          <button type="button" data-insert="scene">Scene</button>
+          <button type="button" data-insert="character">Character</button>
+          <button type="button" data-insert="parenthetical">( )</button>
+          <button type="button" data-insert="transition">Transition</button>
+          <span class="status" id="save-status" role="status" aria-live="polite"></span>
+        </div>
+        <label for="editor" class="sr">Script</label>
+        <textarea id="editor" spellcheck="true" autocapitalize="sentences" placeholder="INT. KITCHEN - NIGHT
+
+Write what we see.
+
+NAME
+What they say."></textarea>
+        <p class="hint">Written in <a href="https://fountain.io/syntax" rel="noopener">Fountain</a>: plain text that formats itself. Start a line with INT. or EXT. for a scene, write a name in capitals for dialogue.</p>
+      </div>
+      <div class="preview" id="preview" aria-label="Formatted script"></div>
+    </section>
+
+    <section class="view board" id="view-board" hidden aria-label="Board">
+      <div class="board-head">
+        <p id="board-summary" class="muted"></p>
+      </div>
+      <div id="board"></div>
+    </section>
+
+    <section class="view export" id="view-export" hidden aria-label="Export">
+      <div class="card">
+        <h2>Page layout</h2>
+        <div class="row">
+          <label>Paper <select id="paper"><option value="letter">US Letter</option><option value="a4">A4</option></select></label>
+          <label class="check"><input type="checkbox" id="scene-numbers"> Scene numbers</label>
+        </div>
+        <p class="muted" id="page-count"></p>
+      </div>
+      <div class="card">
+        <h2>Print or save as PDF</h2>
+        <p class="muted">Opens your browser’s print window. Choose <strong>Save as PDF</strong> as the printer to make a PDF.</p>
+        <div class="row">
+          <button type="button" class="btn" id="print-script">The script</button>
+          <button type="button" class="btn ghost" id="print-board">The storyboard</button>
+          <button type="button" class="btn ghost" id="print-shots">The shot list</button>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Download</h2>
+        <div class="row">
+          <button type="button" class="btn ghost" id="dl-fountain">Script (.fountain)</button>
+          <button type="button" class="btn ghost" id="dl-fdx">Final Draft (.fdx)</button>
+          <button type="button" class="btn ghost" id="dl-csv">Shot list (.csv)</button>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Project files</h2>
+        <p class="muted">Your projects are kept in this browser. A project file holds the script, the shots and every frame: use it as a backup or to move to another computer.</p>
+        <div class="row">
+          <button type="button" class="btn" id="save-file">Save project file</button>
+          <button type="button" class="btn ghost" id="open-file-btn">Open a file</button>
+          <input type="file" id="open-file" accept=".clapboard,.json,.fountain,.txt,.spmd" hidden>
+        </div>
+        <p class="muted small">You can also open a .fountain script from another app.</p>
+        <p id="file-status" role="status" aria-live="polite"></p>
+      </div>
+      <div class="card danger">
+        <h2>Delete this project</h2>
+        <p class="muted">Removes the script, shots and frames from this browser.</p>
+        <button type="button" class="btn bad" id="delete">Delete project</button>
+        <div class="row" id="delete-confirm" hidden>
+          <strong id="delete-q"></strong>
+          <button type="button" class="btn bad" id="delete-yes">Yes, delete it</button>
+          <button type="button" class="btn ghost" id="delete-no">Keep it</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="sketch" aria-labelledby="sketch-title">
+    <div class="dialog-head">
+      <h2 id="sketch-title">Draw a frame</h2>
+      <div class="row">
+        <label>Pen <select id="pen"><option value="3">Fine</option><option value="6" selected>Medium</option><option value="14">Thick</option></select></label>
+        <button type="button" class="btn small ghost" id="eraser" aria-pressed="false">Eraser</button>
+        <button type="button" class="btn small ghost" id="undo">Undo</button>
+        <button type="button" class="btn small ghost" id="clear">Clear</button>
+      </div>
+    </div>
+    <canvas id="canvas" width="1280" height="720" aria-label="Drawing area"></canvas>
+    <div class="row end">
+      <button type="button" class="btn ghost" id="sketch-cancel">Cancel</button>
+      <button type="button" class="btn" id="sketch-save">Use this frame</button>
+    </div>
+  </dialog>
+
+  <div id="print-area" aria-hidden="true"></div>
+
+  <footer class="foot">
+    <p>Clapboard is free and open source. <a href="https://github.com/amancollective/clapboard">Source code</a> · Made by <a href="https://amandudeja.com">Aman Dudeja</a></p>
+  </footer>
+</body>
+</html>

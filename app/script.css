@@ -1,0 +1,32 @@
+/* Screenplay pages: Courier 12 point, 10 characters and 6 lines to the inch. */
+@font-face { font-family: 'Courier Prime'; src: url('fonts/courier-prime-400-normal.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Courier Prime'; src: url('fonts/courier-prime-400-italic.woff2') format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Courier Prime'; src: url('fonts/courier-prime-700-normal.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Courier Prime'; src: url('fonts/courier-prime-700-italic.woff2') format('woff2'); font-weight: 700; font-style: italic; font-display: swap; }
+
+.page {
+  width: 8.5in; height: 11in; padding: 1in 1in 1in 1.5in; position: relative; overflow: hidden;
+  background: #fff; color: #000; font: 12pt 'Courier Prime', Courier, monospace; line-height: calc(1in / 6);
+}
+.a4 .page { width: 8.27in; height: 11.69in; padding-right: 0.77in; }
+.page .l { height: calc(1in / 6); white-space: pre; position: relative; width: 60ch; }
+.page .l.character { padding-left: 22ch; }
+.page .l.parenthetical { padding-left: 16ch; }
+.page .l.dialogue, .page .l.lyrics { padding-left: 10ch; }
+.page .l.lyrics { font-style: italic; }
+.page .l.transition { text-align: right; }
+.page .l.centered { text-align: center; }
+.page .pnum { position: absolute; top: 0.5in; right: 1in; }
+.a4 .page .pnum { right: 0.77in; }
+.page .sn { position: absolute; top: 0; }
+.page .sn-l { left: -0.75in; }
+.page .sn-r { left: 61ch; }
+.page em { font-style: italic; }
+.page strong { font-weight: 700; }
+
+.title-page .tp-main { position: absolute; top: 3.5in; left: 1.5in; right: 1in; text-align: center; }
+.title-page .tp-title { text-transform: uppercase; margin-bottom: calc(2in / 6); }
+.title-page .tp-credit { margin-bottom: calc(1in / 6); }
+.title-page .tp-author { margin-bottom: calc(2in / 6); }
+.title-page .tp-left { position: absolute; bottom: 1in; left: 1.5in; white-space: pre-line; }
+.title-page .tp-right { position: absolute; bottom: 1in; right: 1in; text-align: right; }
