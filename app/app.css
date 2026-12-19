@@ -127,3 +127,6 @@ dialog::backdrop { background: rgba(0,0,0,.7); }
   #editor { min-height: 60vh; }
   .preview { max-height: 80vh; }
 }
+
+/* Keep the hidden attribute working on elements that set their own display. */
+[hidden] { display: none !important; }

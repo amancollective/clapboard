@@ -5,6 +5,9 @@ import { newProject, sampleProject, updateScript, validate, pack, unpack } from 
 import { toFDX, fileName } from './lib/export.js';
 import * as db from './lib/db.js';
 
+// Like replaceChildren, but skips null and false, which replaceChildren would show as text.
+const fillIn = (el, ...kids) => el.replaceChildren(...kids.flat(Infinity).filter((k) => k !== null && k !== undefined && k !== false));
+
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 
@@ -56,7 +59,7 @@ window.addEventListener('beforeunload', () => { if (saveTimer) saveNow(); });
 
 async function refreshPicker() {
   const all = (await db.listProjects()).sort((a, b) => (a.updated < b.updated ? 1 : -1));
-  $('#project-pick').replaceChildren(...all.map((p) => h('option', { value: p.id, selected: p.id === project?.id }, p.title || 'Untitled')));
+  fillIn($('#project-pick'), ...all.map((p) => h('option', { value: p.id, selected: p.id === project?.id }, p.title || 'Untitled')));
   return all;
 }
 
@@ -133,7 +136,7 @@ function jumpTo(line) {
 
 function renderScenes() {
   const keys = sceneKeys(parsed.scenes);
-  $('#scene-list').replaceChildren(...(parsed.scenes.length ? parsed.scenes.map((s, i) => {
+  fillIn($('#scene-list'), ...(parsed.scenes.length ? parsed.scenes.map((s, i) => {
     const n = (project.shots[keys[i]] || []).length;
     return h('li', {}, h('button', { type: 'button', onclick: () => jumpTo(s.line) },
       h('span', { class: 'num' }, s.number || String(i + 1)), s.heading,
@@ -317,7 +320,7 @@ function renderBoard() {
   });
   // Drop empty lists so the project file stays tidy.
   for (const k of Object.keys(project.shots)) if (!project.shots[k].length) delete project.shots[k];
-  $('#board').replaceChildren(...out);
+  fillIn($('#board'), ...out);
 }
 
 // ---------- Sketch ----------
